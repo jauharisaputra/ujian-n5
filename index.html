@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Kenaikan N5 - Jayadi Global Education</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Anti-cheat overlay -->
+        <div id="antiCheatOverlay" class="overlay hidden">
+            <div class="warning">
+                <h2>⚠️ PERINGATAN</h2>
+                <p id="warningText">Screenshot terdeteksi! Poin dikurangi 10%</p>
+                <button type="button" onclick="closeWarning()">Lanjutkan Ujian</button>
+
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="logo">
+                <h1>🗾 Ujian Kenaikan N5</h1>
+                <p>Jayadi Global Education Center</p>
+            </div>
+            <div class="info">
+                <p><strong>Waktu:</strong> 70 menit</p>
+                <p><strong>Total Soal:</strong> 80 soal</p>
+                <p><strong>Kelulusan:</strong> ≥70% (J.TEST Standard)</p>
+            </div>
+            <div class="warning-box">
+                <h3>⚠️ Peringatan Penting</h3>
+                <ul>
+                    <li>Copy-paste DILARANG</li>
+                    <li>Screenshot = -10% poin</li>
+                    <li>Tab baru = Ujian berhenti</li>
+                    <li>Full screen wajib</li>
+                </ul>
+            </div>
+            <input type="text" id="studentId" placeholder="NIM Siswa" maxlength="20">
+            <input type="text" id="studentName" placeholder="Nama Lengkap" maxlength="50">
+            <button onclick="startExam()" class="btn-primary">MULAI UJIAN</button>
+        </div>
+
+        <!-- Exam Screen -->
+        <div id="examScreen" class="screen hidden">
+            <div class="header">
+                <div class="timer" id="timer">70:00</div>
+                <div class="progress">
+                    <span id="questionNum">1</span>/80
+                </div>
+                <div class="score">Skor: <span id="liveScore">0</span></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question" id="questionText"></div>
+                <div class="options" id="options"></div>
+            </div>
+
+            <div class="navigation">
+                <button id="prevBtn" class="btn-nav" onclick="prevQuestion()" disabled>← Sebelumnya</button>
+                <button id="nextBtn" class="btn-nav" onclick="nextQuestion()">Berikutnya →</button>
+                <button id="submitBtn" class="btn-submit hidden" onclick="submitExam()">Submit Ujian</button>
+            </div>
+
+            <div class="section-score">
+                <div>文法: <span id="bunpouScore">0</span>/25</div>
+                <div>語彙: <span id="goiScore">0</span>/25</div>
+                <div>漢字: <span id="kanjiScore">0</span>/15</div>
+                <div>読解: <span id="dokkaiScore">0</span>/15</div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="screen hidden">
+            <div class="result-content">
+                <h2 id="resultTitle">Hasil Ujian</h2>
+                <div class="final-score">
+                    <h1 id="finalScore">0</h1>
+                    <div id="grade" class="grade"></div>
+                </div>
+                <div class="section-results">
+                    <div class="section-result">
+                        <span>文法 (Bunpou)</span>
+                        <span id="finalBunpou">0/25</span>
+                    </div>
+                    <div class="section-result">
+                        <span>語彙 (Goi)</span>
+                        <span id="finalGoi">0/25</span>
+                    </div>
+                    <div class="section-result">
+                        <span>漢字 (Kanji)</span>
+                        <span id="finalKanji">0/15</span>
+                    </div>
+                    <div class="section-result">
+                        <span>読解 (Dokkai)</span>
+                        <span id="finalDokkai">0/15</span>
+                    </div>
+                </div>
+                <div class="status" id="status"></div>
+                <button onclick="window.location.reload()" class="btn-primary">Ujian Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- letakkan sebelum penutup body -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
